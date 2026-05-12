@@ -57,5 +57,107 @@ namespace Lojinha.DAL
                 cn.Close();
             }
         }
+
+        public void Alterar(ClienteInformation cliente)
+        {
+            //Conexão com o banco de dados
+            SqlConnection cn = new SqlConnection(Dados.StringConexao);
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.Connection = cn;
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "altera_cliente";
+                //Parametros da Stored Procedure
+                SqlParameter pcodigo = new SqlParameter("@codigo", SqlDbType.Int);
+                pcodigo.Value = cliente.Codigo;
+                cmd.Parameters.Add(pcodigo);
+                SqlParameter pnome = new SqlParameter("@nome", SqlDbType.VarChar, 100);
+                pnome.Value = cliente.Nome;
+                cmd.Parameters.Add(pnome);
+                SqlParameter pemail = new SqlParameter("@email", SqlDbType.VarChar, 100);
+                pemail.Value = cliente.Email;
+                cmd.Parameters.Add(pemail);
+                SqlParameter ptelefone = new SqlParameter("@telefone", SqlDbType.VarChar, 20);
+                ptelefone.Value = cliente.Telefone;
+                cmd.Parameters.Add(ptelefone);
+                cn.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Erro ao acessar o banco de dados." + ex.Number);
+            }
+            catch
+            {
+                throw new Exception("Erro desconhecido ao acessar o banco de dados.");
+            }
+            finally
+            {
+                cn.Close();
+            }
+        }
+        public void Excluir(int codigo)
+        {
+            //Conexão com o banco de dados
+            SqlConnection cn = new SqlConnection(Dados.StringConexao);
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.Connection = cn;
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "exclui_cliente";
+                //Parametros da Stored Procedure
+                SqlParameter pcodigo = new SqlParameter("@codigo", SqlDbType.Int);
+                pcodigo.Value = codigo;
+                cmd.Parameters.Add(pcodigo);
+                cn.Open();
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Erro ao acessar o banco de dados." + ex.Number);
+            }
+            catch
+            {
+                throw new Exception("Erro desconhecido ao acessar o banco de dados.");
+            }
+            finally
+            {
+                cn.Close();
+            }
+        }
+        public DataTable Listagem(string filtro)
+        {
+            //Conexão com o banco de dados
+            SqlConnection cn = new SqlConnection(Dados.StringConexao);
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.Connection = cn;
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "lista_cliente";
+                //Parametros da Stored Procedure
+                SqlParameter pfiltro = new SqlParameter("@filtro", SqlDbType.VarChar, 100);
+                pfiltro.Value = filtro;
+                cmd.Parameters.Add(pfiltro);
+                DataTable tabela = new DataTable();
+                SqlDataAdapter da = new SqlDataAdapter(cmd);
+                da.Fill(tabela);
+                return tabela;
+            }
+            catch (SqlException ex)
+            {
+                throw new Exception("Erro ao acessar o banco de dados." + ex.Number);
+            }
+            catch
+            {
+                throw new Exception("Erro desconhecido ao acessar o banco de dados.");
+            }
+            finally
+            {
+                cn.Close();
+            }
+        }
     }
 }
