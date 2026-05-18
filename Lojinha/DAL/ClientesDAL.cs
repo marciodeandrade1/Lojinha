@@ -46,7 +46,7 @@ namespace Lojinha.DAL
             }
             catch (SqlException ex)
             {
-                throw new Exception("Erro ao acessar o banco de dados." + ex.Number);
+                throw new Exception("Erro ao acessar o banco de dados." + ex.Message.ToString());
             }
             catch
             {
@@ -136,7 +136,7 @@ namespace Lojinha.DAL
                 SqlCommand cmd = new SqlCommand();
                 cmd.Connection = cn;
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.CommandText = "lista_cliente";
+                cmd.CommandText = "seleciona_cliente";
                 //Parametros da Stored Procedure
                 SqlParameter pfiltro = new SqlParameter("@filtro", SqlDbType.VarChar, 100);
                 pfiltro.Value = filtro;
@@ -148,7 +148,7 @@ namespace Lojinha.DAL
             }
             catch (SqlException ex)
             {
-                throw new Exception("Erro ao acessar o banco de dados." + ex.Number);
+                throw new Exception("Erro ao acessar o banco de dados." + ex.Message.ToString());
             }
             catch
             {

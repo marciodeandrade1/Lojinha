@@ -12,7 +12,7 @@ namespace Lojinha.DAL
         {
             get
             {
-                return "server = Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=dblojinha;Integrated Security=True;Encrypt=False;Trust Server Certificate=True";
+                return @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=dblojinha;Integrated Security=True;Encrypt=False;TrustServerCertificate=True";
             }
         }
          
